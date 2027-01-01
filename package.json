@@ -2,14 +2,14 @@
   "private": true,
   "name": "root",
   "engines": {
-    "node": ">= 24"
+    "node": ">= 26"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
     "@oss-docs/sync": "^1.1.4",
     "@types/express": "^5.0.6",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.12",
     "@types/prettier": "^2.7.3",
     "@types/react": "^18.3.31",
     "chalk": "^4.1.2",
@@ -38,7 +38,7 @@
       "tslib": "^2.6.2",
       "sharp": "0.35.5",
       "webpack": "^5.105.3",
-      "@types/node": "^24.19.2",
+      "@types/node": "^26.6.12",
       "path-to-regexp@0.1.12": "0.1.13",
       "lodash@<4.18.1": "^4.18.1",
       "immutable@<3.8.4": "^3.8.4",
