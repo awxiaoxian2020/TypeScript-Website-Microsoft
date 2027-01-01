@@ -1,9 +1,12 @@
-let hasLocalStorage = false
-try {
-  hasLocalStorage = typeof localStorage !== `undefined`
-} catch (error) { }
-const hasProcess = typeof process !== `undefined`
-const shouldDebug = (hasLocalStorage && localStorage.getItem("DEBUG")) || (hasProcess && process.env.DEBUG)
+const hasProcess = typeof process !== "undefined"
+// Even a typeof check reads Node 26's localStorage getter and can emit a warning.
+const isBareNodeProcess = hasProcess && typeof process.versions?.node === "string" && !("window" in globalThis)
+let shouldDebug = hasProcess && process.env.DEBUG
+if (!isBareNodeProcess) {
+  try {
+    shouldDebug = localStorage?.getItem("DEBUG") || shouldDebug
+  } catch (error) { }
+}
 
 type LZ = typeof import("lz-string")
 type TS = typeof import("typescript")
